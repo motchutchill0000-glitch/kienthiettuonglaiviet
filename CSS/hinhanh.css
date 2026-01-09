@@ -1,0 +1,274 @@
+/* ===== GIAO DIỆN CHUNG ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: url('../HINH/background.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+.fade { animation: fadeIn 1s ease; }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+/* ===== HEADER ===== */
+header {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background: url('../HINH/home-top.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1;
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  color: #fff;
+}
+
+.logo {
+  height: 180px;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(255,255,255,0.4);
+}
+
+.header-text {
+  text-align: center;
+}
+
+.header-text h1 {
+  font-size: 38px;
+  margin: 8px 0;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+.header-text h2 {
+  font-size: 26px;
+  margin: 3px 0;
+  opacity: 0.9;
+}
+
+/* ===== MENU ===== */
+.menu {
+  background: rgba(0,0,0,0.65);
+  text-align: center;
+  padding: 14px 0;
+  border-top: 2px solid rgba(255,255,255,0.2);
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(6px);
+}
+
+.menu a,
+.menu .dropbtn {
+  color: white;
+  text-decoration: none;
+  margin: 0 18px;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.menu a:hover,
+.menu .dropbtn:hover {
+  color: #fffb00;
+  text-shadow: 0 0 10px #fffb00;
+}
+
+/* Dropdown */
+.dropdown {
+  display: inline-block;
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: rgba(0,0,0,0.9);
+  min-width: 160px;
+  border-radius: 8px;
+  top: 110%;
+  left: 0;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+  flex-direction: column;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px 15px;
+  text-align: left;
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+}
+
+/* ===== GIỚI THIỆU (NỀN ĐEN MỜ) ===== */
+.info-block {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6); /* 🔹 đen mờ nhẹ */
+  margin: 40px auto 20px;
+  padding: 25px 35px;
+  max-width: 850px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  color: #fff;
+  line-height: 1.7;
+  transition: all 0.3s ease;
+}
+
+/* Tiêu đề nổi bật */
+.info-block h1 {
+  color: #fffb00;
+  margin-bottom: 12px;
+  text-shadow: 0 0 10px rgba(255,251,0,0.5);
+}
+
+/* Hiệu ứng sáng nhẹ khi hover */
+.info-block:hover {
+  box-shadow: 0 0 20px rgba(255,255,255,0.25);
+  transform: scale(1.01);
+}
+
+
+/* ===== GALLERY (CHỈ HÌNH, NỀN ĐEN MỜ) ===== */
+.gallery {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 20px 80px;
+  box-sizing: border-box;
+}
+
+.gallery figure {
+  position: relative;
+  background: rgba(0, 0, 0, 0.6); /* 🔹 đen mờ nhẹ */
+  margin: 0 auto 45px auto;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  text-align: center;
+  transition: all 0.4s ease;
+  padding: 18px;
+}
+
+/* Viền sáng khi hover */
+.gallery figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(255, 251, 0, 0);
+  border-radius: 18px;
+  box-shadow: 0 0 0 rgba(255,251,0,0);
+  transition: all 0.4s ease;
+  pointer-events: none;
+}
+
+.gallery figure:hover::after {
+  border-color: rgba(255, 251, 0, 0.8);
+  box-shadow: 0 0 20px rgba(255,251,0,0.5),
+              0 0 40px rgba(255,251,0,0.3);
+}
+
+/* Ảnh căn giữa, kích thước chuẩn */
+.gallery img {
+  width: 90%;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  box-shadow: 0 0 8px rgba(255,255,255,0.15);
+  transition: box-shadow 0.3s ease;
+}
+
+.gallery figure:hover img {
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+/* Ẩn caption */
+.gallery figcaption {
+  display: none;
+}
+
+
+/* ===== FOOTER ===== */
+footer {
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 30px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 2px solid rgba(255,255,255,0.2);
+}
+
+footer img {
+  height: 100px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+footer div:last-child {
+  flex: 1;
+  margin-left: 20px;
+  line-height: 1.8;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  header {
+    height: auto;
+    padding: 40px 0;
+  }
+
+  .header-content {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .logo {
+    height: 100px;
+  }
+
+  .header-text h1 {
+    font-size: 26px;
+  }
+
+  .header-text h2 {
+    font-size: 18px;
+  }
+
+  .menu a {
+    display: block;
+    margin: 10px 0;
+  }
+
+  .gallery img {
+    width: 100%;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  footer div:last-child {
+    margin: 10px 0 0 0;
+  }
+}
